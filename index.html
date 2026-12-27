@@ -925,7 +925,7 @@ after the visitor accepts cookies on the banner, or immediately if already accep
 </form>
 <div class="book-alt">
 <a href="tel:+442031431718" class="btn btn-line">Call 020 3143 1718</a>
-<a href="https://wa.me/447301498451" target="_blank" rel="noopener" class="btn btn-line">WhatsApp 07301 498451</a>
+<a href="https://wa.me/447301498451" target="_blank" rel="noopener" class="btn btn-line">WhatsApp us</a>
 </div>
 </div>
 </section>
@@ -1060,7 +1060,7 @@ conf.classList.add('hidden'); err.classList.add('hidden');
 sb.disabled = true; sb.textContent = 'Sending...';
 try{
 var res = await fetch(form.action, { method: 'POST', body: buildEnquiry(form), headers: { 'Accept': 'application/json' } });
-if(res.ok){ form.reset(); conf.classList.remove('hidden'); }
+if(res.ok){ try{ var fv=function(n){var el=form.elements[n];return el?String(el.value||'').trim():'';};var tb=fv('test_already_booked'),td=fv('test_date');var extra=[fv('experience')?('Experience: '+fv('experience')):'',fv('preferred_language')?('Language: '+fv('preferred_language')):'',tb?('Test booked: '+tb+(td?' ('+td+')':'')):(td?('Test date: '+td):''),fv('notes')].filter(Boolean).join(' | ');fetch('https://kingsdrivingcentre.co.uk/wp-json/kings/v1/enquiry-alert',{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:(fv('first_name')+' '+fv('last_name')).trim(),phone:fv('phone'),postcode:fv('pickup_postcode'),lesson_type:fv('course'),gearbox:fv('gearbox'),start_when:fv('preferred_start_date'),message:extra,consent:'1'})}).catch(function(){}); }catch(_){} form.reset(); conf.classList.remove('hidden'); }
 else { err.classList.remove('hidden'); }
 } catch(networkErr){ err.classList.remove('hidden'); }
 sb.disabled = false; sb.textContent = 'Send Booking Enquiry';
